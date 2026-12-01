@@ -228,8 +228,8 @@ def construir(doc, evidencia):
     plan._parrafo(doc, "El avance cumple el enunciado de la semana 15: la base de datos y el Registro Histórico de "
                        "Condiciones Ambientales están implementados y probados, el microcontrolador (con su simulador) "
                        "envía lecturas a la API y el módulo RF-13 registra los resultados de las pruebas. Quedan como "
-                       "pendientes la verificación manual de la exportación CSV, la prueba con el hardware ESP32 real y "
-                       "la configuración de los identificadores de sensor del sketch.")
+                       "pendientes la verificación manual de la exportación CSV, la compilación del sketch en el Arduino IDE y "
+                       "la prueba con el hardware ESP32 real.")
 
     doc.save(OUTPUT)
     return OUTPUT

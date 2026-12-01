@@ -91,6 +91,6 @@ queda en `entregables/S15_Etapa3_Avance4_BD_Historico/` (ejecutar `empaquetar_en
 
 ## Requisitos de demostración
 
-- Antes de cargar el sketch, `SENSOR_ID_*` en `bookverse_esp32.ino` debe coincidir con los
-  sensores de `mvp/seed.sql` (por ejemplo `T-CEN-01`). Los valores por defecto del sketch no existen en la base.
+- `SENSOR_ID_*` en `bookverse_esp32.ino` (T-CEN-01, H-CEN-01, P-CEN-01) debe coincidir con los sensores de
+  `mvp/seed.sql` si se cambia la sucursal o los sensores. La compilación del sketch aún no está verificada; la demo usa el simulador.
 - La exportación CSV se genera en el navegador y se verifica manualmente (PI-05).

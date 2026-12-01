@@ -364,8 +364,8 @@ def construir(doc, evidencia):
         "RF-13 (mvp/rf13.py, static/evaluacion.html): registro de pruebas, resultados, observaciones y ajustes.",
     ])
     _nota(doc, "Fuera de alcance: pruebas con hardware real (DHT22 y sensor de presencia), carga de red Wi-Fi "
-               "y pruebas de seguridad. El microcontrolador se valida con su simulador y con el sketch compilado "
-               "en el Arduino IDE, sin medir su precisión física.")
+               "y pruebas de seguridad. El microcontrolador se valida con su simulador; la compilación del sketch "
+               "en el Arduino IDE y la prueba con hardware quedan pendientes, y no se mide su precisión física.")
 
     # 3. Environment
     doc.add_heading("3. Entorno de pruebas", level=1)

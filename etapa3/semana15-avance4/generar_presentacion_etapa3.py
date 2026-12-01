@@ -285,7 +285,7 @@ def microcontrolador(prs, numero):
         [("Comando: ", {"bold": True}), "simulador.py --ciclos 24 --seed 7"],
         [("Resultado: ", {"bold": True}), "144 lecturas creadas, 0 rechazadas."],
     ], "Texto simulador", size=16, espacio=14)
-    notas(slide, "El sketch requiere configurar SENSOR_ID_* con los IDs de seed.sql antes de cargarlo.")
+    notas(slide, "SENSOR_ID_* del sketch ya coinciden con los sensores de seed.sql (T-CEN-01, H-CEN-01, P-CEN-01).")
 
 
 def evaluacion(prs, numero):
@@ -357,8 +357,8 @@ def conclusiones(prs, numero):
     texto(slide, MX, TOP, CW, 4.8, [
         [("Operativo: ", {"bold": True}), "la base de datos, el registro histórico y RF-13 funcionan de extremo a extremo."],
         [("Verificado: ", {"bold": True}), "pruebas pytest, de integración y automáticas registradas en RF-13."],
-        [("Pendiente: ", {"bold": True}), "verificación manual de la exportación CSV, prueba con el ESP32 real y "
-                                          "configuración de los IDs de sensor del sketch."],
+        [("Pendiente: ", {"bold": True}), "verificación manual de la exportación CSV, compilación del sketch y "
+                                          "prueba con el ESP32 real."],
         [("Siguiente paso: ", {"bold": True}), "retroalimentación del docente y carga en el Aula Virtual."],
     ], "Conclusiones", size=20, espacio=18)
     notas(slide, "Gracias por su atención. Quedamos atentos a las preguntas.")

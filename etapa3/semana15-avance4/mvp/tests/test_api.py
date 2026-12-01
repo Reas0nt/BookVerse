@@ -119,7 +119,9 @@ def test_sensor_desconocido_responde_400(client, db_path):
 
     assert resp.status_code == 400
     assert "error" in resp.get_json()
-    assert query(db_path, "SELECT sensor_id FROM error_insercion") == [{"sensor_id": "X-99"}]
+    assert query(db_path, "SELECT sensor_id, valor FROM error_insercion") == [
+        {"sensor_id": "X-99", "valor": 22.5}
+    ]
 
 
 def test_duplicado_responde_409(client, db_path):
@@ -216,3 +218,36 @@ def test_get_raiz_sirve_la_pagina(client):
     assert "<title>Registro Histórico de Condiciones Ambientales</title>" in resp.get_data(
         as_text=True
     )
+
+
+def test_fecha_sin_ceros_a_la_izquierda_se_rechaza(client, db_path):
+    resp = client.post("/api/lecturas", json=lectura(sensor_id="H-CEN-01", valor=50, fecha_hora="2026-11-3T9:5:7"))
+
+    assert resp.status_code == 400
+    assert "error" in resp.get_json()
+    assert query(db_path, "SELECT id FROM lectura") == []
+    assert len(query(db_path, "SELECT id FROM error_insercion")) == 1
+
+    resp = client.get("/api/lecturas?desde=2026-11-3T00:00:00")
+
+    assert resp.status_code == 400
+    assert "error" in resp.get_json()
+
+
+def test_valor_desbordado_responde_400_y_registra_error(client, db_path):
+    resp = client.post("/api/lecturas", json=lectura(valor=10**400))
+
+    assert resp.status_code == 400
+    assert "error" in resp.get_json()
+    assert query(db_path, "SELECT id FROM lectura") == []
+    assert query(db_path, "SELECT sensor_id, intentos FROM error_insercion") == [
+        {"sensor_id": "T-CEN-01", "intentos": 1}
+    ]
+
+
+@pytest.mark.parametrize("limite", ["99999999999999999999999", "10001"])
+def test_limite_fuera_de_rango_responde_400(client, limite):
+    resp = client.get(f"/api/lecturas?limite={limite}")
+
+    assert resp.status_code == 400
+    assert "error" in resp.get_json()

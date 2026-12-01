@@ -154,7 +154,8 @@ int postReading(const char* sensorId, const String& value, const char* timestamp
 }
 
 // Posts a reading, retrying only on network failures (code < 0).
-// Returns true when the server accepted it (201).
+// Returns true when the server has the reading stored: 201 (created) or
+// 409 (already stored, e.g. the response to an earlier POST was lost).
 bool sendReading(const char* sensorId, const String& value, const char* timestamp) {
   for (uint8_t attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     int code = postReading(sensorId, value, timestamp);
@@ -164,8 +165,8 @@ bool sendReading(const char* sensorId, const String& value, const char* timestam
       return true;
     }
     if (code == 409) {
-      Serial.printf("[%s] lectura duplicada (409), se omite\n", sensorId);
-      return false;  // duplicates are not retried
+      Serial.printf("[%s] lectura ya guardada (409), no se reintenta\n", sensorId);
+      return true;  // stored already: counts as sent, never retried
     }
     if (code == 400) {
       Serial.printf("[%s] datos rechazados por el servidor (400)\n", sensorId);
@@ -244,6 +245,7 @@ void loop() {
       delay(5000);
       return;
     }
+    syncTime();  // the clock was never synced if WiFi was down at boot
   }
 
   if (millis() - lastSendMs >= SEND_INTERVAL_MS) {

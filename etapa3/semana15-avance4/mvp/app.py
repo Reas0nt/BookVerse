@@ -11,6 +11,7 @@ from rf13 import asegurar_esquema, crear_blueprint
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 FECHA_FORMAT = "%Y-%m-%dT%H:%M:%S"
 DEFAULT_LIMITE = 500
+MAX_LIMITE = 10000
 TIPOS = ("TEMPERATURA", "HUMEDAD", "CONTEO_PERSONAS")
 
 
@@ -22,19 +23,36 @@ def parse_fecha(value, field):
     if not isinstance(value, str):
         raise ValidationError(f"'{field}' debe ser texto con formato YYYY-MM-DDTHH:MM:SS.")
     try:
-        datetime.strptime(value, FECHA_FORMAT)
+        parsed = datetime.strptime(value, FECHA_FORMAT)
     except ValueError:
         raise ValidationError(f"'{field}' no tiene el formato YYYY-MM-DDTHH:MM:SS.")
+    # strptime acepta ceros omitidos ("2026-11-3T9:5:7"); la comparación de texto exige formato exacto.
+    if parsed.strftime(FECHA_FORMAT) != value:
+        raise ValidationError(f"'{field}' debe tener el formato exacto YYYY-MM-DDTHH:MM:SS.")
     return value
 
 
-def parse_int(value, field, minimo=1):
+def parse_valor(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValidationError("'valor' debe ser numérico.")
+    try:
+        number = float(value)
+    except OverflowError:
+        raise ValidationError("'valor' está fuera de rango.")
+    if not math.isfinite(number):
+        raise ValidationError("'valor' debe ser un número finito.")
+    return number
+
+
+def parse_int(value, field, minimo=1, maximo=None):
     try:
         number = int(value)
     except (TypeError, ValueError):
         raise ValidationError(f"'{field}' debe ser un entero.")
     if number < minimo:
         raise ValidationError(f"'{field}' debe ser mayor o igual a {minimo}.")
+    if maximo is not None and number > maximo:
+        raise ValidationError(f"'{field}' debe ser menor o igual a {maximo}.")
     return number
 
 
@@ -145,25 +163,23 @@ def create_app(db_path=None):
         valor = datos.get("valor")
         fecha_hora = datos.get("fecha_hora")
         etiqueta_sensor = sensor_id if isinstance(sensor_id, str) and sensor_id else "desconocido"
-        valor_registro = (
-            float(valor)
-            if isinstance(valor, (int, float)) and not isinstance(valor, bool) and math.isfinite(valor)
-            else 0.0
-        )
         fecha_registro = fecha_hora if isinstance(fecha_hora, str) else ""
 
-        def rechazar(mensaje):
+        def rechazar(mensaje, valor_registro=0.0):
+            # Keep the received value when it parsed; 0.0 only when it was invalid.
             log_error(db, etiqueta_sensor, valor_registro, fecha_registro, mensaje)
             return jsonify(error=mensaje), 400
 
         if not isinstance(sensor_id, str) or not sensor_id:
             return rechazar("'sensor_id' es obligatorio.")
-        if isinstance(valor, bool) or not isinstance(valor, (int, float)) or not math.isfinite(valor):
-            return rechazar("'valor' debe ser numérico.")
+        try:
+            valor = parse_valor(valor)
+        except ValidationError as exc:
+            return rechazar(str(exc))
         try:
             parse_fecha(fecha_hora, "fecha_hora")
         except ValidationError as exc:
-            return rechazar(str(exc))
+            return rechazar(str(exc), valor)
 
         umbral = db.execute(
             """
@@ -175,7 +191,7 @@ def create_app(db_path=None):
             (sensor_id,),
         ).fetchone()
         if umbral is None:
-            return rechazar(f"Sensor desconocido: {sensor_id}.")
+            return rechazar(f"Sensor desconocido: {sensor_id}.", valor)
 
         fuera = valor < umbral["minimo"] or valor > umbral["maximo"]
         try:
@@ -207,7 +223,7 @@ def create_app(db_path=None):
     def listar_lecturas():
         try:
             filtros = parse_filtros(request.args)
-            limite = parse_int(request.args.get("limite", DEFAULT_LIMITE), "limite")
+            limite = parse_int(request.args.get("limite", DEFAULT_LIMITE), "limite", maximo=MAX_LIMITE)
         except ValidationError as exc:
             return jsonify(error=str(exc)), 400
         where, params = build_where(filtros)
