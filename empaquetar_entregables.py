@@ -61,6 +61,10 @@ DELIVERABLES = [
         "etapa3/semana14-avance3/diagramas/arquitectura_rf12.png",
         "etapa3/semana14-avance3/diagramas/arquitectura_rf12.puml",
     ]),
+    ("S16_Etapa3_Sello_Valorico_y_Empleabilidad", [
+        "etapa3/semana16-evaluacion/sello-valorico/Ficha_Sello_Valorico_Semana16.docx",
+        "etapa3/semana16-evaluacion/matriz-induccion/Matriz_Induccion_Semana16.docx",
+    ]),
 ]
 
 # (destination folder inside entregables/, source folder relative to the repo root); tree is kept
