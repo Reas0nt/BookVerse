@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro Histórico de Condiciones Ambientales</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Registro Histórico de Condiciones Ambientales</h1>
+    <p class="subtitulo">BookVerse · Lecturas de sensores por sucursal</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="t-filtros">
+      <h2 id="t-filtros">Filtros</h2>
+      <form id="form-filtros" class="filtros">
+        <label>Sucursal
+          <select name="sucursal_id" id="f-sucursal"><option value="">Todas</option></select>
+        </label>
+        <label>Tipo
+          <select name="tipo" id="f-tipo">
+            <option value="">Todos</option>
+            <option value="TEMPERATURA">Temperatura</option>
+            <option value="HUMEDAD">Humedad</option>
+            <option value="CONTEO_PERSONAS">Conteo de personas</option>
+          </select>
+        </label>
+        <label>Desde
+          <input type="datetime-local" step="1" name="desde" id="f-desde">
+        </label>
+        <label>Hasta
+          <input type="datetime-local" step="1" name="hasta" id="f-hasta">
+        </label>
+        <button type="submit">Aplicar</button>
+      </form>
+      <p id="estado" class="estado" role="status"></p>
+    </section>
+
+    <section aria-labelledby="t-resumen">
+      <h2 id="t-resumen">Resumen por tipo</h2>
+      <div class="tabla-wrap">
+        <table id="tabla-resumen">
+          <thead>
+            <tr>
+              <th>Tipo</th><th>Cantidad</th><th>Promedio</th><th>Mínimo</th><th>Máximo</th><th>Fuera de rango</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-lecturas">
+      <div class="cabecera-seccion">
+        <h2 id="t-lecturas">Lecturas</h2>
+        <button type="button" id="btn-exportar">Exportar CSV</button>
+      </div>
+      <div class="tabla-wrap">
+        <table id="tabla-lecturas">
+          <thead>
+            <tr>
+              <th>Fecha y hora</th><th>Sucursal</th><th>Sensor</th><th>Tipo</th><th>Valor</th><th>Estado</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-alertas">
+      <h2 id="t-alertas">Alertas</h2>
+      <ul id="lista-alertas" class="lista"></ul>
+    </section>
+
+    <section aria-labelledby="t-registro">
+      <h2 id="t-registro">Registrar lectura</h2>
+      <form id="form-lectura" class="filtros">
+        <label>Sensor
+          <select name="sensor_id" id="r-sensor" required></select>
+        </label>
+        <label>Valor
+          <input type="number" step="any" name="valor" id="r-valor" required>
+        </label>
+        <label>Fecha y hora
+          <input type="datetime-local" step="1" name="fecha_hora" id="r-fecha" required>
+        </label>
+        <button type="submit">Guardar</button>
+      </form>
+      <p id="estado-registro" class="estado" role="status"></p>
+    </section>
+  </main>
+
+  <script src="/static/historico.js"></script>
+</body>
+</html>
