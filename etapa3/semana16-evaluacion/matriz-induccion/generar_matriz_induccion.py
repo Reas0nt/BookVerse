@@ -22,10 +22,10 @@ OUTPUT = HERE / "Matriz_Induccion_Semana16.docx"
 FONT = "Calibri"
 
 # Personal fields: fill in before delivery.
-FULL_NAME = "[Completar]"
-DATE = "[Completar]"
-CAMPUS = "[Completar]"
-SECTION = "[Completar]"
+FULL_NAME = "Bastián Andrade Zapata"
+DATE = "01/12/2026"
+CAMPUS = "Ingeniería en Informática / Sede Gamero"
+SECTION = "Sección 1 / Diurna"
 
 SUBJECT = "Integración de Competencias II"
 COMPETENCY = (
@@ -319,8 +319,10 @@ table(
          "posterior mediante un almacenamiento inyectable.",
          "README del prototipo (sección de almacenamiento) y js/storage.js en el mismo directorio."],
         ["Habilidad para influenciar a grupos de interés", "2",
-         "Mantuve en los scripts la lista de integrantes y la portada compartida, para que cada "
-         "entregable refleje al equipo de forma consistente. [Personalizar con mi rol en el grupo]",
+         "Como responsable de programación y documentación, integré en cada informe el trabajo de "
+         "María Ojeda (base de datos) y Maikol Ulloa (máquinas virtuales y pruebas). Las decisiones "
+         "se tomaban en grupo y solo se adoptaban con el acuerdo de todos, lo que mantuvo el "
+         "compromiso del equipo con el proyecto.",
          "MEMBERS en etapa3/semana14-avance3/generar_informe_semana14.py."],
         ["Habilidad para evaluar el valor creado", "3",
          "Evalué costo/beneficio de la alternativa C de la Matriz 1: el costo fue el trabajo "
@@ -358,8 +360,6 @@ p("El proyecto me permitió gestionar mis recursos con una estructura clara de t
   "requisito en un prototipo verificable; mi principal desafío es validar esa propuesta con "
   "personas ajenas al equipo.")
 
-note("Borrador: personalizar con experiencias propias antes de entregar. Los campos entre "
-     "corchetes y las menciones a mi rol en el grupo deben completarse con información propia.")
 
 doc.save(OUTPUT)
 print(f"Saved: {OUTPUT}")

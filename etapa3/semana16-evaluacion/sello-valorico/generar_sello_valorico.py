@@ -17,10 +17,10 @@ OUTPUT = HERE / "Ficha_Sello_Valorico_Semana16.docx"
 FONT = "Calibri"
 
 # Personal data: edit once here.
-STUDENT_NAME = "[Completar]"
-REPORT_DATE = "[Completar]"
-CAREER_CAMPUS = "[Completar]"
-SECTION_SCHEDULE = "[Completar]"
+STUDENT_NAME = "Bastián Andrade Zapata"
+REPORT_DATE = "01/12/2026"
+CAREER_CAMPUS = "Ingeniería en Informática / Sede Gamero"
+SECTION_SCHEDULE = "Sección 1 / Diurna"
 
 COLOR_TITLE = "2C3E50"
 COLOR_HEADER = "34495E"
@@ -252,17 +252,20 @@ p("Presencia en el caso: el esfuerzo existe (las y los desarrolladores principal
 # ---------- 2. Reflexión personal ----------
 
 h1("2. Reflexión sobre mi realidad personal y académica")
-note("Borrador: personalizar con experiencias propias antes de entregar.")
 p("Durante la Etapa 3 participé en un equipo de tres integrantes que desarrolló el prototipo web de monitoreo ambiental de BookVerse "
   "(temperatura, humedad y conteo de visitantes en sucursales y bodegas). Los avances documentados en el repositorio muestran una progresión: el modelo "
   "de clases y de arquitectura para el RF-10 (semana 12), el modelo de datos para el RF-11 con MySQL (semana 13), y "
   "el prototipo web con generación de informes para el RF-12 (semana 14).")
-p("Relación con Fraternidad y Solidaridad: el trabajo se organizó en unidades acotadas, cada una con entregables "
-  "explícitos y revisables, lo que reduce la duplicidad de tareas que describe el caso. [Completar: describir cómo se "
-  "repartieron las tareas en mi equipo, si hubo sobrecarga o desacuerdos y cómo se resolvieron.]")
-p("Relación con Excelencia y Esfuerzo: tras cada avance se registraron revisiones y correcciones; por ejemplo, en el "
-  "esquema del RF-11 se añadieron restricciones de unicidad y una lógica de reintento a partir de la revisión del "
-  "avance. [Completar: un ejemplo propio de corrección o de exigencia de calidad que asumí.]")
+p("Relación con Fraternidad y Solidaridad: a diferencia del caso, en nuestro equipo cada integrante tuvo una "
+  "responsabilidad clara desde el inicio: María Ojeda se encargó de la base de datos, Maikol Ulloa de las máquinas "
+  "virtuales y las pruebas, y yo de la programación y la documentación. Al conocer cada uno su tarea, no hubo "
+  "duplicidad de trabajo ni desacuerdos. Cuando una propuesta no convencía a alguien, la planteábamos como pregunta "
+  "al grupo y solo se adoptaba si todos estaban de acuerdo. Esta forma de decidir, junto con la amistad que nos une, "
+  "permitió que todos se sintieran escuchados y valorados, que es justamente lo que faltó en el equipo del caso.")
+p("Relación con Excelencia y Esfuerzo: tras cada avance revisamos el trabajo antes de darlo por terminado. Por "
+  "ejemplo, al revisar el modelo de datos del RF-11 detectamos que un reintento de inserción podía duplicar lecturas, "
+  "por lo que agregamos una restricción de unicidad y ajustamos el registro de errores, aunque eso significó rehacer "
+  "parte de lo que ya estaba listo. Asumí que entregar algo correcto vale más que entregarlo rápido.")
 p("Proyección al desempeño profesional y al modelo de empleabilidad: el caso muestra que la competencia técnica no "
   "basta; un equipo necesita comunicación clara y un reparto equitativo para entregar valor. Como prácticas "
   "personales para mi desempeño futuro, me propongo: (a) explicitar responsabilidades por escrito antes de iniciar un "
