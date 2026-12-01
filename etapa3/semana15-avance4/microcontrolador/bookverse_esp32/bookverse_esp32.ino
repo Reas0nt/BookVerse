@@ -24,9 +24,9 @@ const char* WIFI_PASSWORD = "TU_PASSWORD";
 const char* SERVER_URL    = "http://192.168.1.100:5000";  // no trailing slash
 
 // Sensor IDs must match the "sensor" rows registered in the database.
-const char* SENSOR_ID_TEMPERATURA = "TEMP-SALA-01";
-const char* SENSOR_ID_HUMEDAD     = "HUM-SALA-01";
-const char* SENSOR_ID_PERSONAS    = "CONTEO-ACCESO-01";
+const char* SENSOR_ID_TEMPERATURA = "T-CEN-01";
+const char* SENSOR_ID_HUMEDAD     = "H-CEN-01";
+const char* SENSOR_ID_PERSONAS    = "P-CEN-01";
 
 // Pins
 const uint8_t PIN_DHT      = 4;   // DHT22 data line

@@ -61,6 +61,11 @@ DELIVERABLES = [
         "etapa3/semana14-avance3/diagramas/arquitectura_rf12.png",
         "etapa3/semana14-avance3/diagramas/arquitectura_rf12.puml",
     ]),
+    ("S15_Etapa3_Avance4_BD_Historico", [
+        "etapa3/semana15-avance4/Informe_Avance4_Semana15.docx",
+        "etapa3/semana15-avance4/Plan_Pruebas_Integracion.docx",
+        "etapa3/semana15-avance4/Presentacion_Etapa3_BookVerse.pptx",
+    ]),
     ("S16_Etapa3_Sello_Valorico_y_Empleabilidad", [
         "etapa3/semana16-evaluacion/sello-valorico/Ficha_Sello_Valorico_Semana16.docx",
         "etapa3/semana16-evaluacion/matriz-induccion/Matriz_Induccion_Semana16.docx",
@@ -69,12 +74,18 @@ DELIVERABLES = [
 
 # (destination folder inside entregables/, source folder relative to the repo root); tree is kept
 S14 = "S14_Etapa3_Avance3_RF12_Informes"
+S15 = "S15_Etapa3_Avance4_BD_Historico"
 DELIVERABLE_TREES = [
     (f"{S14}/webapp", "etapa3/semana14-avance3/webapp"),
     (f"{S14}/capturas", "etapa3/semana14-avance3/capturas"),
+    (f"{S15}/mvp", "etapa3/semana15-avance4/mvp"),
+    (f"{S15}/microcontrolador", "etapa3/semana15-avance4/microcontrolador"),
+    (f"{S15}/capturas", "etapa3/semana15-avance4/capturas"),
 ]
 SYSTEM_FILES = ["requirements.txt", "requirements-dev.txt"]
 SYSTEM_SKIP = {"__pycache__", "instance", ".pytest_cache"}
+# Local data and caches that never ship with a deliverable tree.
+TREE_IGNORE = ("__pycache__", "node_modules", "instance", ".pytest_cache", "*.db")
 
 
 def check_sources():
@@ -99,7 +110,7 @@ def copy_deliverables():
 
 def copy_trees():
     for dest, src in DELIVERABLE_TREES:
-        shutil.copytree(ROOT / src, OUT / dest, ignore=shutil.ignore_patterns("__pycache__", "node_modules"))
+        shutil.copytree(ROOT / src, OUT / dest, ignore=shutil.ignore_patterns(*TREE_IGNORE))
 
 
 def copy_diagrams_and_video():
