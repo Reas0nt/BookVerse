@@ -257,7 +257,7 @@ p("Durante la Etapa 3 participé en un equipo de tres integrantes que desarroll�
   "de clases y de arquitectura para el RF-10 (semana 12), el modelo de datos para el RF-11 con MySQL (semana 13), y "
   "el prototipo web con generación de informes para el RF-12 (semana 14).")
 p("Relación con Fraternidad y Solidaridad: a diferencia del caso, en nuestro equipo cada integrante tuvo una "
-  "responsabilidad clara desde el inicio: María Ojeda se encargó de la base de datos, Maikol Ulloa de las máquinas "
+  "responsabilidad clara desde el inicio: María Ojeda se encargó de la base de datos, Maicol Ulloa de las máquinas "
   "virtuales y las pruebas, y yo de la programación y la documentación. Al conocer cada uno su tarea, no hubo "
   "duplicidad de trabajo ni desacuerdos. Cuando una propuesta no convencía a alguien, la planteábamos como pregunta "
   "al grupo y solo se adoptaba si todos estaban de acuerdo. Esta forma de decidir, junto con la amistad que nos une, "

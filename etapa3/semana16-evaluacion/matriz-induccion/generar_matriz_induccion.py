@@ -320,7 +320,7 @@ table(
          "README del prototipo (sección de almacenamiento) y js/storage.js en el mismo directorio."],
         ["Habilidad para influenciar a grupos de interés", "2",
          "Como responsable de programación y documentación, integré en cada informe el trabajo de "
-         "María Ojeda (base de datos) y Maikol Ulloa (máquinas virtuales y pruebas). Las decisiones "
+         "María Ojeda (base de datos) y Maicol Ulloa (máquinas virtuales y pruebas). Las decisiones "
          "se tomaban en grupo y solo se adoptaban con el acuerdo de todos, lo que mantuvo el "
          "compromiso del equipo con el proyecto.",
          "MEMBERS en etapa3/semana14-avance3/generar_informe_semana14.py."],
