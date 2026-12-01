@@ -21,7 +21,7 @@ Runner: `venv/Scripts/python.exe -m pytest` (Flask 3.1.3, pytest 9.1.1). Writers
 ## Tasks
 - T1 (S1, S3, S4) Flask + SQLite backend, API, history page, pytest tests in `etapa3/semana15-avance4/mvp/`. Route: delegated haiku writer A, parallel with T2 (disjoint surface). Status: done (RED ModuleNotFoundError, GREEN 19 passed).
 - T2 (S4, S5) `etapa3/semana15-avance4/microcontrolador/` ESP32 sketch + simulator + tests. Route: delegated haiku writer B, parallel with T1. Status: done (RED ModuleNotFoundError, GREEN 17 passed).
-- T3 (S4, S6) RF-13 test evaluation module (record test results, deviations, observations, adjustments) on top of T1. Route: delegated haiku writer, after T1. Status: pending.
+- T3 (S4, S6) RF-13 test evaluation module (record test results, deviations, observations, adjustments) on top of T1. Route: delegated haiku writer, after T1. Status: done (RED 25 failed, GREEN 62 passed).
 - T4 (S2, S7) Integration test plan, report, PPT, packaging, READMEs. Route: delegated haiku writer (context), after T1-T3. Status: pending.
 - T5 (S1-S7) Independent opus verification. Status: pending.
 
@@ -29,3 +29,4 @@ Runner: `venv/Scripts/python.exe -m pytest` (Flask 3.1.3, pytest 9.1.1). Writers
 - L1 (2026-12-01) User shared the Avance #4 screenshot ("entonces esto ??"), then `IEI-094_E3_S16_3_7_Evaluacion practica.docx` ("revisa esto"), then: "dale, es todo teorico, asi que mandale, escribes en haiku y validas con opus".
 - L2 Finding: the Avance #4 topic does not match the case's RF-13 ("Evaluación y ajuste..."); the week 15 README assumed RF-13. Plan: one MVP covers Avance #4 and week 16. Installed `requirements-dev.txt` in the Windows venv.
 - L3 T1+T2 done. Parent: fixed dark-mode button contrast (on-accent token). End-to-end: server on temp DB + simulator, 18 readings created, 0 rejected, resumen OK (2 temperature out of range). Server stopped by PID.
+- L4 T3 done: rf13.py blueprint, prueba_funcionamiento table, PI-01..06 seeded, AUTO-01..05 automatic checks on an isolated DB, evaluacion page. Suite 62 passed (parent re-run).

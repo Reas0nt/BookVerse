@@ -146,3 +146,61 @@ tr.fuera-rango td {
   h1 { font-size: 1.3rem; }
   .filtros label, .filtros select, .filtros input, .filtros button { width: 100%; }
 }
+
+/* RF-13: navegación, resumen, formularios y estados (mismos tokens de color; AA en claro y oscuro). */
+.principal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 12px 0 0;
+  font-size: 0.95rem;
+}
+
+.principal a { color: var(--acento); }
+.principal a[aria-current="page"] { color: var(--texto); font-weight: 600; }
+
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin: 12px 0 0;
+}
+
+.resumen > div {
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.resumen dt { color: var(--texto-suave); font-size: 0.85rem; }
+.resumen dd { margin: 0; font-size: 1.4rem; font-weight: 600; }
+
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.formulario button { justify-self: start; }
+
+textarea {
+  font: inherit;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+.estado-PENDIENTE { color: var(--texto-suave); }
+.estado-APROBADA { color: var(--acento); font-weight: 600; }
+.estado-DESVIACION, .estado-ERROR { color: var(--alerta-texto); font-weight: 600; }

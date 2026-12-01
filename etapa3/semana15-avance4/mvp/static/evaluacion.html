@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluación y ajuste del sistema (RF-13)</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <nav class="principal" aria-label="Navegación principal">
+      <a href="/static/index.html">Registro histórico</a>
+      <a href="/static/evaluacion.html" aria-current="page">Evaluación (RF-13)</a>
+    </nav>
+    <h1>Evaluación y ajuste del sistema (RF-13)</h1>
+    <p class="subtitulo">BookVerse · Resultados de pruebas de funcionamiento, desviaciones y ajustes</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="t-resumen">
+      <div class="cabecera-seccion">
+        <h2 id="t-resumen">Resumen</h2>
+        <button type="button" id="btn-automaticas">Ejecutar pruebas automáticas</button>
+      </div>
+      <p id="estado-automaticas" class="estado" role="status"></p>
+      <dl class="resumen" id="resumen">
+        <div><dt>Total</dt><dd data-campo="total">0</dd></div>
+        <div><dt>Aprobadas</dt><dd data-campo="aprobadas">0</dd></div>
+        <div><dt>Desviaciones</dt><dd data-campo="desviaciones">0</dd></div>
+        <div><dt>Errores</dt><dd data-campo="errores">0</dd></div>
+        <div><dt>Pendientes</dt><dd data-campo="pendientes">0</dd></div>
+        <div><dt>Con ajuste</dt><dd data-campo="con_ajuste">0</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-pruebas">
+      <h2 id="t-pruebas">Pruebas de funcionamiento</h2>
+      <div class="tabla-wrap">
+        <table id="tabla-pruebas">
+          <thead>
+            <tr>
+              <th>Código</th><th>Descripción</th><th>Resultado esperado</th><th>Resultado obtenido</th>
+              <th>Estado</th><th>Observación</th><th>Ajuste</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-resultado">
+      <h2 id="t-resultado">Registrar resultado</h2>
+      <form id="form-resultado" class="formulario">
+        <label>Prueba
+          <select name="prueba_id" id="res-prueba" required></select>
+        </label>
+        <label>Resultado obtenido
+          <input type="text" name="resultado_obtenido" id="res-obtenido" required maxlength="300">
+        </label>
+        <label>Estado
+          <select name="estado" id="res-estado" required>
+            <option value="APROBADA">Aprobada</option>
+            <option value="DESVIACION">Desviación</option>
+            <option value="ERROR">Error</option>
+          </select>
+        </label>
+        <label>Observación (obligatoria para desviación o error)
+          <textarea name="observacion" id="res-observacion" rows="3" maxlength="300"></textarea>
+        </label>
+        <button type="submit">Guardar resultado</button>
+      </form>
+      <p id="estado-resultado" class="estado" role="status"></p>
+    </section>
+
+    <section aria-labelledby="t-ajuste">
+      <h2 id="t-ajuste">Registrar ajuste</h2>
+      <form id="form-ajuste" class="formulario">
+        <label>Prueba (desviación o error)
+          <select name="prueba_id" id="aj-prueba" required></select>
+        </label>
+        <label>Ajuste o mejora aplicada
+          <textarea name="ajuste" id="aj-ajuste" rows="3" required maxlength="300"></textarea>
+        </label>
+        <button type="submit">Guardar ajuste</button>
+      </form>
+      <p id="estado-ajuste" class="estado" role="status"></p>
+    </section>
+  </main>
+
+  <script src="/static/evaluacion.js"></script>
+</body>
+</html>

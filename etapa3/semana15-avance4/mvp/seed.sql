@@ -19,3 +19,12 @@ INSERT INTO umbral (sucursal_id, tipo, minimo, maximo) VALUES
   (2, 'TEMPERATURA',     18, 24),
   (2, 'HUMEDAD',         40, 60),
   (2, 'CONTEO_PERSONAS',  0, 150);
+
+-- RF-13: pruebas de integración del flujo completo (pendientes de ejecución).
+INSERT INTO prueba_funcionamiento (codigo, descripcion, resultado_esperado, estado, fecha_hora) VALUES
+  ('PI-01', 'ESP32 o simulador envía una lectura a POST /api/lecturas', 'Respuesta 201 con id de la lectura', 'PENDIENTE', '2026-12-01T00:00:00'),
+  ('PI-02', 'La lectura enviada queda almacenada en la base de datos', 'Una fila nueva en lectura con sensor, valor y fecha_hora enviados', 'PENDIENTE', '2026-12-01T00:00:00'),
+  ('PI-03', 'Un valor fuera de umbral genera una alerta', 'Una alerta FUERA_DE_RANGO vinculada a la lectura', 'PENDIENTE', '2026-12-01T00:00:00'),
+  ('PI-04', 'La página de historial filtra por sucursal, tipo y rango de fechas', 'Solo se muestran lecturas dentro del filtro, con intervalo semiabierto', 'PENDIENTE', '2026-12-01T00:00:00'),
+  ('PI-05', 'La exportación CSV descarga las lecturas filtradas', 'Archivo CSV con encabezado y una fila por lectura mostrada', 'PENDIENTE', '2026-12-01T00:00:00'),
+  ('PI-06', 'Una lectura inválida se rechaza y se registra en errores', 'Respuesta 400 y una fila nueva en error_insercion', 'PENDIENTE', '2026-12-01T00:00:00');

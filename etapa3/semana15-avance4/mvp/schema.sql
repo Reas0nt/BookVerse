@@ -60,3 +60,18 @@ CREATE TABLE IF NOT EXISTS error_insercion (
   fecha_hora_error   TEXT    NOT NULL
 );
 CREATE INDEX IF NOT EXISTS ix_error_sensor ON error_insercion (sensor_id);
+
+-- RF-13 - Evaluación de pruebas de funcionamiento (rf13.py).
+-- Idempotente: se ejecuta también sobre bases existentes al iniciar la app.
+CREATE TABLE IF NOT EXISTS prueba_funcionamiento (
+  id                 INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  codigo             TEXT    NOT NULL UNIQUE CHECK (length(codigo) BETWEEN 1 AND 20),
+  descripcion        TEXT    NOT NULL CHECK (length(descripcion) BETWEEN 1 AND 300),
+  resultado_esperado TEXT    NOT NULL CHECK (length(resultado_esperado) BETWEEN 1 AND 300),
+  resultado_obtenido TEXT    NULL,
+  estado             TEXT    NOT NULL DEFAULT 'PENDIENTE'
+                     CHECK (estado IN ('PENDIENTE', 'APROBADA', 'DESVIACION', 'ERROR')),
+  observacion        TEXT    NULL,
+  ajuste             TEXT    NULL,
+  fecha_hora         TEXT    NOT NULL
+);

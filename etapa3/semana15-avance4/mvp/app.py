@@ -6,6 +6,7 @@ from pathlib import Path
 from flask import Flask, jsonify, request, send_from_directory
 
 from db import close_db, get_db, init_db, resolve_db_path
+from rf13 import asegurar_esquema, crear_blueprint
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 FECHA_FORMAT = "%Y-%m-%dT%H:%M:%S"
@@ -103,10 +104,12 @@ def log_error(db, sensor_id, valor, fecha_hora, mensaje):
 def create_app(db_path=None):
     resolved = resolve_db_path(db_path)
     init_db(resolved)
+    asegurar_esquema(resolved)
 
     app = Flask(__name__, static_folder=str(STATIC_DIR), static_url_path="/static")
     app.config["DB_PATH"] = str(resolved)
     app.teardown_appcontext(close_db)
+    app.register_blueprint(crear_blueprint(create_app))
 
     @app.get("/")
     def index():
