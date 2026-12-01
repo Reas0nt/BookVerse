@@ -251,3 +251,19 @@ def test_limite_fuera_de_rango_responde_400(client, limite):
 
     assert resp.status_code == 400
     assert "error" in resp.get_json()
+
+
+@pytest.mark.parametrize(
+    "ruta",
+    [
+        "/api/sensores?sucursal_id=99999999999999999999999",
+        "/api/lecturas?sucursal_id=99999999999999999999999",
+        "/api/historico/resumen?sucursal_id=99999999999999999999999",
+        "/api/alertas?sucursal_id=99999999999999999999999",
+    ],
+)
+def test_sucursal_id_desbordado_responde_400(client, ruta):
+    resp = client.get(ruta)
+
+    assert resp.status_code == 400
+    assert "error" in resp.get_json()

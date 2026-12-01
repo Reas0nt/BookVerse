@@ -19,6 +19,7 @@ ESTADOS_RESULTADO = ("APROBADA", "DESVIACION", "ERROR")
 ESTADOS_CON_OBSERVACION = ("DESVIACION", "ERROR")
 ESTADOS_AJUSTABLES = ("DESVIACION", "ERROR")
 LIMITES = {"codigo": 20, "descripcion": 300, "resultado_esperado": 300}
+MAX_SQLITE_INT = (1 << 63) - 1
 COLUMNAS = (
     "id, codigo, descripcion, resultado_esperado, resultado_obtenido, "
     "estado, observacion, ajuste, fecha_hora"
@@ -57,6 +58,8 @@ def _texto(datos, campo):
 
 
 def _buscar(db, prueba_id):
+    if prueba_id > MAX_SQLITE_INT:
+        return None
     return db.execute(
         f"SELECT {COLUMNAS} FROM prueba_funcionamiento WHERE id = ?", (prueba_id,)
     ).fetchone()

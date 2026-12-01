@@ -12,6 +12,7 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 FECHA_FORMAT = "%Y-%m-%dT%H:%M:%S"
 DEFAULT_LIMITE = 500
 MAX_LIMITE = 10000
+MAX_SQLITE_INT = (1 << 63) - 1
 TIPOS = ("TEMPERATURA", "HUMEDAD", "CONTEO_PERSONAS")
 
 
@@ -44,7 +45,7 @@ def parse_valor(value):
     return number
 
 
-def parse_int(value, field, minimo=1, maximo=None):
+def parse_int(value, field, minimo=1, maximo=MAX_SQLITE_INT):
     try:
         number = int(value)
     except (TypeError, ValueError):

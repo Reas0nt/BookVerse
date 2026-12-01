@@ -318,3 +318,19 @@ def test_base_existente_sin_tabla_la_recibe_al_iniciar(db_path):
 
     assert client.get("/api/pruebas").status_code == 200
     assert client.get("/api/pruebas/resumen").get_json()["total"] == 0
+
+
+def test_id_desbordado_en_rf13_responde_404(client):
+    resp = client.put(
+        "/api/pruebas/99999999999999999999999/resultado",
+        json={"resultado_obtenido": "x", "estado": "APROBADA"},
+    )
+    assert resp.status_code == 404
+    assert "error" in resp.get_json()
+
+    resp = client.put(
+        "/api/pruebas/99999999999999999999999/ajuste",
+        json={"ajuste": "Cambio"},
+    )
+    assert resp.status_code == 404
+    assert "error" in resp.get_json()
